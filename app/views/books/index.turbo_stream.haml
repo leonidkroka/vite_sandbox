@@ -1,0 +1,22 @@
+= turbo_stream.append 'books' do
+  - @books.each do |book|
+    %li.list-group-item.col-12{ id: "book-#{book.id}" }
+      .row
+        .col-8
+          .h3= book.title
+        .col-4
+          .btn.btn-outline-danger{ type: 'button',
+            data: { toggle: 'modal',
+            target: '#book-modal',
+            controller: 'book',
+            action: 'click->book#preview',
+            'book-url-value': book_path(book) } }
+            Show author
+
+- if @pagy.next
+  = turbo_stream.replace 'infinite-scroll-sentinel' do
+    #infinite-scroll-sentinel.sentinel{ data: {
+    controller: 'pagy',
+    'pagy-url-value': books_path(page: @pagy.next) }}
+- else
+  = turbo_stream.remove "infinite-scroll-sentinel"

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
-import ViteRails from "vite-plugin-rails"
+import ViteRails from 'vite-plugin-rails'
+import checker from 'vite-plugin-checker'
 
 export default defineConfig({
   plugins: [
@@ -11,6 +12,17 @@ export default defineConfig({
         delay: 300,
       },
     }),
+    checker({
+      typescript: true,
+    }),
   ],
   build: { sourcemap: false },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        quietDeps: true,
+        silenceDeprecations: ['import', 'global-builtin', 'mixed-decls'],
+      },
+    },
+  },
 })

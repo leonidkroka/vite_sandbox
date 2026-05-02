@@ -1,0 +1,34 @@
+.row.mt-2.ms-1
+  %ul.list-group#books
+    - @books.each do |book|
+      %li.list-group-item.col-12{ id: "book-#{book.id}" }
+        .row
+          .col-8
+            .h3= book.title
+          .col-4
+            .btn.btn-outline-danger{ data: { toggle: 'modal',
+            target: '#book-modal',
+            controller: 'book',
+            action: 'click->book#preview',
+            'book-url-value': book_path(book) } }
+              Show author
+
+  - if @pagy.next
+    #infinite-scroll-sentinel.flex.justify-center.py-4{ data: {
+    controller: 'pagy',
+    'pagy-url-value': books_path(page: @pagy.next),
+    'pagy-loading-value': 'false' }}
+    %span
+      Loading more...
+
+
+.modal.fade#book-modal{ tabindex: '-1', role: 'dialog', 'aria-hidden': 'true' }
+  .modal-dialog.modal-dialog-centered.mw-100.w-75{ role: 'document' }
+    .modal-content
+      .modal-header
+        %h5 Author
+        %a.link-outline-dark{ type: 'button', data: { dismiss: 'modal' } } &times;
+      .modal-body.mb-2#book-modal-content
+        .d-none#default
+          %p Loading
+        #content

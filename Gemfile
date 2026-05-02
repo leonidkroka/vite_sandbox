@@ -20,6 +20,9 @@ gem 'pg'
 gem 'turbo-rails'
 gem 'stimulus-rails'
 gem 'vite_rails'
+gem 'haml-rails'
+gem 'pagy'
+gem 'activerecord-import'
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
@@ -31,6 +34,8 @@ end
 
 group :development do
   gem "web-console"
+  gem "html2haml"
+  gem 'faker', require: true
 end
 
 group :test do

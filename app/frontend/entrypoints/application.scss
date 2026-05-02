@@ -1,1 +1,9 @@
-@import "bootstrap/scss/bootstrap";
+@use "bootstrap/scss/bootstrap" as *;
+
+h1 {
+  text-decoration: underline;
+}
+
+.opacity-99 {
+  opacity: 0.01;
+}

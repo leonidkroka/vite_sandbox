@@ -7,3 +7,7 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+books = 1_000.times.map do
+  Book.create(title: Faker::Book.title, author: Faker::Book.author)
+end
+Book.import(books)
